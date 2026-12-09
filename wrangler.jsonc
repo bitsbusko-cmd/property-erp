@@ -1,0 +1,35 @@
+{
+  // Worker serwuje API (/api/*) i interfejs (SPA z dist/client). Zadania cykliczne obsługuje handler scheduled.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "property-erp",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "observability": { "enabled": true },
+  "placement": { "mode": "smart" },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "APP_ENV": "development", "APP_TZ": "Europe/Warsaw" },
+  // Lokalnie Hyperdrive łączy się z bazą z CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE (patrz .dev.vars.example).
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgres://app_login:app_login@localhost:5432/property_erp"
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "property-erp-staging",
+      "vars": { "APP_ENV": "staging", "APP_TZ": "Europe/Warsaw" },
+      // Uzupełnij po utworzeniu konfiguracji Hyperdrive dla gałęzi staging w Neon.
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }]
+    },
+    "production": {
+      "name": "property-erp",
+      "vars": { "APP_ENV": "production", "APP_TZ": "Europe/Warsaw" },
+      // Uzupełnij po utworzeniu konfiguracji Hyperdrive dla gałęzi main w Neon.
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }]
+    }
+  }
+}

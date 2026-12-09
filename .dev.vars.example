@@ -1,0 +1,2 @@
+# Skopiuj do .dev.vars (plik jest w .gitignore). Lokalna baza: docker compose up -d
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://app_login:app_login@localhost:5432/property_erp

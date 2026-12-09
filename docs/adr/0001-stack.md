@@ -4,11 +4,11 @@ Status: przyjęty, 9 grudnia 2026 r.
 
 ## Kontekst
 
-Brief (Project Definition, rozdz. 6) preferuje Next.js + TypeScript, PostgreSQL, Prisma/Drizzle, modularny monolit, multi-tenant, RBAC. Wzorcem operacyjnym jest projekt Dentuvi: Cloudflare Worker + Hono + D1 + statyczny interfejs + cron, bez serwerów. Decyzja Mateusza: Cloudflare + PostgreSQL (Neon, UE).
+Brief (Project Definition, rozdz. 6) preferuje Next.js + TypeScript, PostgreSQL, Prisma/Drizzle, modularny monolit, multi-tenant, RBAC. Wzorcem operacyjnym jest projekt Dentuvi: Cloudflare Worker + Hono + D1 + statyczny interfejs + cron, bez serwerów. Decyzja Mateusza: Cloudflare + PostgreSQL (Neon, UE); 9 grudnia 2026 r. potwierdzone pozostanie na Cloudflare ze względu na koszty (alternatywą był Azure).
 
 ## Decyzja
 
-- **Hosting:** Cloudflare Workers (API, cron) + Workers Static Assets (interfejs SPA), konto „Bits.busko”, oddzielne od Dentuvi.
+- **Hosting:** Cloudflare Workers (API, cron) + Workers Static Assets (interfejs SPA), dedykowane konto Cloudflare tylko dla tej aplikacji (decyzja z 9 grudnia 2026 r.), oddzielne od Dentuvi i kont prywatnych: osobne rozliczenia, uprawnienia i dostęp zespołu.
 - **Baza:** PostgreSQL w Neon (Frankfurt) przez Cloudflare Hyperdrive (pula połączeń). Izolacja klientów przez Row Level Security.
 - **Backend:** TypeScript + Hono, moduły w `src/server/modules`, walidacja Zod, ORM Drizzle.
 - **Frontend:** React + React Router + Tailwind CSS, komponenty w stylu shadcn/ui, budowany przez Vite z wtyczką Cloudflare.

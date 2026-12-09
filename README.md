@@ -66,7 +66,7 @@ Zmiana schematu: edytuj `src/server/db/schema.ts`, potem `npm run db:generate`. 
 | staging     | `property-erp-staging` | gałąź `staging`                | automatycznie po merge do `main`       |
 | production  | `property-erp`         | gałąź `main`                   | ręcznie: Actions › Deploy › production |
 
-Jednorazowa konfiguracja (konto Cloudflare „Bits.busko”):
+Jednorazowa konfiguracja (dedykowane konto Cloudflare tylko dla tej aplikacji, oddzielne od Dentuvi i kont prywatnych):
 
 1. Cloudflare: plan Workers Paid; R2 (na dokumenty, od Etapu 1).
 2. Neon: projekt w regionie AWS Frankfurt (eu-central-1), gałęzie `main` i `staging`. W każdej gałęzi utwórz rolę aplikacji: `CREATE ROLE app_login LOGIN PASSWORD '…' IN ROLE app_runtime;` (po pierwszej migracji, która zakłada `app_runtime`).

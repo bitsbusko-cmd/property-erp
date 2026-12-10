@@ -1,0 +1,14 @@
+# Lokalny PostgreSQL do pracy z `npm run dev`. Testy automatyczne go nie wymagają (używają PGlite).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: property_erp
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  pgdata:

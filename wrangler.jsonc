@@ -2,6 +2,8 @@
   // Worker serwuje API (/api/*) i interfejs (SPA z dist/client). Zadania cykliczne obsługuje handler scheduled.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "property-erp",
+  // Dedykowane konto Cloudflare aplikacji (propertyiqpoland). Wdrożenie na inne konto zostanie odrzucone.
+  "account_id": "b27ded4233d5d2be2821f53dc20972c4",
   "main": "src/server/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
